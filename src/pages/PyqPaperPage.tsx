@@ -203,11 +203,15 @@ export function PyqPaperPage() {
   const shiftBadge = paper.heldOn ? cleanShiftLabel(paper.shift) : paper.shift
 
   const selectAnswer = (qSlug: string, key: string) => {
+    if (revealed[qSlug]) return
     setSelectedAnswers((prev) => ({ ...prev, [qSlug]: key }))
+    setRevealed((prev) => ({ ...prev, [qSlug]: true }))
+    setExplOpen((prev) => ({ ...prev, [qSlug]: true }))
   }
 
   const revealAnswer = (qSlug: string) => {
     setRevealed((prev) => ({ ...prev, [qSlug]: true }))
+    setExplOpen((prev) => ({ ...prev, [qSlug]: true }))
   }
 
   const toggleExpl = (qSlug: string) => {
@@ -483,10 +487,8 @@ export function PyqPaperPage() {
                         type="button"
                         className="pyq-reveal-btn"
                         onClick={() => revealAnswer(q.slug)}
-                        disabled={!chosen}
-                        title={chosen ? undefined : 'Select an option first'}
                       >
-                        Check Answer
+                        Show Answer
                       </button>
                     ) : (
                       <>
@@ -495,7 +497,7 @@ export function PyqPaperPage() {
                             Dropped from the final answer key — marks were awarded to all candidates
                           </div>
                         ) : (
-                          <div className={`pyq-result ${isCorrect ? 'correct' : 'wrong'}`}>
+                          <div className={`pyq-result ${!chosen || isCorrect ? 'correct' : 'wrong'}`}>
                             {chosen ? (isCorrect ? '✓ Correct' : `✗ Correct answer: ${q.answerKey}`) : `✓ Official Answer: Option ${q.answerKey}`}
                           </div>
                         )}
@@ -505,7 +507,7 @@ export function PyqPaperPage() {
                             className={`pyq-expl-btn${isExplOpen ? ' open' : ''}`}
                             onClick={() => toggleExpl(q.slug)}
                           >
-                            📖 {isExplOpen ? 'Hide' : 'Explanation'}
+                            {isExplOpen ? 'Hide Explanation' : 'Show Explanation'}
                           </button>
                         )}
                       </>
