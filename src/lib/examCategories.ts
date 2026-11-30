@@ -2,9 +2,8 @@ import type { Exam } from './api'
 
 export const categoryOrder = [
   'SSC Exams',
-  'State Exams (J&K — JKSSB & JKPSC)',
-  'State PSC & State Exams',
   'UPSC & Civil Services',
+  'State Government Exams',
   'Railways (RRB)',
   'Banking & Insurance',
   'Central',
@@ -17,9 +16,8 @@ export const categoryOrder = [
 
 export const categoryIcons: Record<string, string> = {
   'ssc exams': '📋',
-  'state exams (j&k — jkssb & jkpsc)': '🏔️',
-  'state psc & state exams': '📍',
   'upsc & civil services': '🏛️',
+  'state government exams': '📍',
   'railways (rrb)': '🚂',
   'banking & insurance': '🏦',
   central: '🏛️',
@@ -32,9 +30,8 @@ export const categoryIcons: Record<string, string> = {
 
 export const categoryFullLabels: Record<string, string> = {
   'ssc exams': 'Staff Selection Commission (SSC)',
-  'state exams (j&k — jkssb & jkpsc)': 'Jammu & Kashmir State Exams (JKSSB, JKPSC & University)',
-  'state psc & state exams': 'State Public Service Commissions & State Boards',
   'upsc & civil services': 'Union Public Service Commission (UPSC)',
+  'state government exams': 'State Public Service Commissions & State Selection Boards',
   'railways (rrb)': 'Railway Recruitment Board (RRB)',
   'banking & insurance': 'Banking & Financial Services (IBPS)',
   central: 'Central Government',
@@ -49,12 +46,9 @@ export function getExamSectionCategory(exam: Pick<Exam, 'slug' | 'name' | 'short
   const s = `${exam.slug} ${exam.boardSlug ?? ''} ${exam.shortName} ${exam.name} ${exam.category}`.toLowerCase()
   if (/\bssc\b/.test(s)) return 'SSC Exams'
   if (/\bupsc\b/.test(s)) return 'UPSC & Civil Services'
-  if (/\b(?:jkssb|jkpsc|jkpsi|jkcce|kashmir-university|j&k|jammu)\b/.test(s)) {
-    return 'State Exams (J&K — JKSSB & JKPSC)'
-  }
   if (/\b(?:rrb|ntpc|railway|rail)\b/.test(s)) return 'Railways (RRB)'
   if (/\b(?:ibps|bank|rbi|sbi|nabard)\b/.test(s)) return 'Banking & Insurance'
-  return 'State PSC & State Exams'
+  return 'State Government Exams'
 }
 
 export function normalizeExamCategory(category: string): string {

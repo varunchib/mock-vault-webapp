@@ -16,9 +16,8 @@ const ALL = 'All'
 
 const SHORT_TAB_LABELS: Record<string, string> = {
   'SSC Exams': 'SSC',
-  'State Exams (J&K — JKSSB & JKPSC)': 'J&K State',
-  'State PSC & State Exams': 'State PSCs',
   'UPSC & Civil Services': 'UPSC',
+  'State Government Exams': 'State Exams',
   'Railways (RRB)': 'Railways',
   'Banking & Insurance': 'Banking',
 }
