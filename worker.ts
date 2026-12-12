@@ -2264,12 +2264,14 @@ export default {
       }
     }
 
-    // Only bots get the prerendered contentHtml injected into #root. For humans,
-    // painting SSR content into #root that React then discards on hydration is a
-    // visible flash (FOUC) on load/reload — so real users fall through to the
-    // plain SPA shell below and hydrate cleanly.
+    // Universal SSR for all public SEO routes: serve the exact same prerendered
+    // HTML, <title>, canonical, and JSON-LD to BOTH humans/AI tools and search
+    // bots so there is zero bot-vs-human discrepancy and no empty SPA shell.
+    // Browsers keep the module scripts so React hydrates into the full interactive
+    // app; search bots get the static SSR snapshot directly.
+    const isBot = BOT_UA.test(ua)
     const staticMeta = STATIC_META[path]
-    if (staticMeta && BOT_UA.test(ua)) {
+    if (staticMeta) {
       try {
         let meta = staticMeta
         if (path === '/exams') {
@@ -2278,7 +2280,9 @@ export default {
             3600,
             request.headers.get('CF-Connecting-IP') ?? undefined,
           )
-          if (!exams) return serviceUnavailableResponse()
+          if (!exams) {
+            return isBot ? serviceUnavailableResponse() : env.ASSETS.fetch(indexRequest)
+          }
           const visibleExams = exams.filter((e) => e.slug !== 'neet-ug' && e.slug !== 'nta' && !/\b(?:neet|nta)\b/i.test(e.slug))
           meta = {
             ...staticMeta,
@@ -2289,7 +2293,7 @@ export default {
         if (!baseRes.ok) return env.ASSETS.fetch(indexRequest)
         const html = await baseRes.text()
         let enhanced = injectMeta(html, meta, path)
-        if (meta.contentHtml) {
+        if (isBot && meta.contentHtml) {
           enhanced = enhanced
             .replace(/<script type="module"[^>]*><\/script>\s*/g, '')
             .replace(/<link rel="modulepreload"[^>]*>\s*/g, '')
@@ -2297,17 +2301,20 @@ export default {
         const headers = withSecurityHeaders(new Headers(baseRes.headers))
         headers.set('content-type', 'text/html; charset=UTF-8')
         headers.delete('content-length')
+        if (meta.robots) headers.set('X-Robots-Tag', meta.robots)
         return new Response(enhanced, { status: 200, headers })
       } catch (err) {
-        if (staticMeta.contentHtml || path === '/exams') {
-          console.error(`Crawler page rendering failed for ${path}`, err)
+        if (isBot && (staticMeta.contentHtml || path === '/exams')) {
+          console.error(`SSR rendering failed for ${path}`, err)
           return serviceUnavailableResponse()
         }
         return env.ASSETS.fetch(indexRequest)
       }
     }
 
-    if (!BOT_UA.test(ua)) {
+    // App-only / authenticated routes (/dashboard, /admin, /paper-attempt/*, etc.)
+    // are not public SEO pages — serve the SPA shell directly for human browsers.
+    if (!isBot && !isDynamicSeoPath(path)) {
       const res = await env.ASSETS.fetch(indexRequest)
       return new Response(res.body, { status: res.status, headers: withSecurityHeaders(new Headers(res.headers)) })
     }
@@ -2324,7 +2331,7 @@ export default {
       if (!meta) return notFoundResponse(isDynamicSeoPath(path) ? 'inferred' : 'decided')
 
       // Non-canonical URL (e.g. old bare /question/<id>) → 301 to the canonical
-      // keyword URL so search engines transfer ranking to the new address.
+      // keyword URL so search engines and browsers both land on the canonical URL.
       if (meta.redirect) {
         const dest = new URL(request.url)
         dest.pathname = meta.redirect
@@ -2340,14 +2347,10 @@ export default {
 
       const html = await baseRes.text()
       let enhanced = injectMeta(html, meta, path)
-      // When the page carries full prerendered content, drop the SPA bundle for
-      // bots. Otherwise Googlebot's renderer executes the app, React's createRoot
-      // discards this server content and re-renders from the API — so what gets
-      // indexed depends on that fetch succeeding inside Google's renderer. With
-      // the scripts gone, the rendered snapshot IS the prerendered page. Pages
-      // without contentHtml (static shell metas) keep the app so bots can still
-      // render them client-side.
-      if (meta.contentHtml) {
+      // For search bots, drop the SPA module bundle once full prerendered HTML is
+      // injected so WRS indexes the exact server-rendered snapshot. Human browsers
+      // keep the scripts so React mounts seamlessly on top of the SSR content.
+      if (isBot && meta.contentHtml) {
         enhanced = enhanced
           .replace(/<script type="module"[^>]*><\/script>\s*/g, '')
           .replace(/<link rel="modulepreload"[^>]*>\s*/g, '')
@@ -2358,11 +2361,12 @@ export default {
       if (meta.robots) headers.set('X-Robots-Tag', meta.robots)
       return new Response(enhanced, { status: 200, headers })
     } catch {
-      // Reaching here means something threw — a failed fetch, a rate-limited
-      // API, a bad payload. That is never a statement about the URL, so it must
-      // not be answered with 404: the genuine "no such page" path is the
-      // `if (!meta)` branch above, which is reached only when the API actually
-      // said the resource was absent. Answering 503 keeps indexed URLs indexed.
+      if (!isBot) {
+        const res = await env.ASSETS.fetch(indexRequest)
+        return new Response(res.body, { status: res.status, headers: withSecurityHeaders(new Headers(res.headers)) })
+      }
+      // Reaching here for a bot means something threw — a failed fetch, a
+      // rate-limited API, a bad payload. Answering 503 keeps indexed URLs indexed.
       return serviceUnavailableResponse()
     }
   },
