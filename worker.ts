@@ -135,7 +135,7 @@ type QuestionData = {
 // Results Test crawl with (NOT "Googlebot") — without it those tools see the
 // empty SPA shell and report "No items detected" even though real Googlebot
 // gets the prerendered page. GoogleOther/Storebot cover Google's other fetchers.
-const BOT_UA = /Googlebot|Google-InspectionTool|GoogleOther|Storebot-Google|Google-Extended|Bingbot|bingbot|GPTBot|OAI-SearchBot|ClaudeBot|Claude-Web|anthropic-ai|PerplexityBot|FacebookBot|Applebot|Slurp|DuckDuckBot|YandexBot|Sogou|Exabot|facebot|ia_archiver|LinkedInBot|Twitterbot|WhatsApp|Slack|TelegramBot|Discordbot|AhrefsBot|SemrushBot|DotBot|MJ12bot|Screaming Frog|SiteAuditBot|PetalBot/i
+const BOT_UA = /Googlebot|Google-InspectionTool|GoogleOther|Storebot-Google|Google-Extended|Bingbot|bingbot|GPTBot|OAI-SearchBot|ChatGPT-User|ClaudeBot|Claude-Web|Claude-User|anthropic-ai|PerplexityBot|Perplexity-User|FacebookBot|Meta-ExternalAgent|Applebot|Slurp|DuckDuckBot|YandexBot|Sogou|Exabot|facebot|ia_archiver|LinkedInBot|Twitterbot|WhatsApp|Slack|TelegramBot|Discordbot|AhrefsBot|SemrushBot|DotBot|MJ12bot|Screaming Frog|SiteAuditBot|PetalBot/i
 const API = 'https://api.ministryofpapers.com'
 const BASE = 'https://ministryofpapers.com'
 
@@ -2023,7 +2023,7 @@ ${stripQuestionNumberPrefix(q.question)}` : stripQuestionNumberPrefix(q.question
   return STATIC_META[pathname] ?? null
 }
 
-function injectMeta(html: string, meta: PageMeta, pathname: string): string {
+function injectMeta(html: string, meta: PageMeta, pathname: string, includeContent = true): string {
   const canonical = `${BASE}${pathname}`
   const t = esc(meta.title)
   const d = esc(meta.description)
@@ -2048,6 +2048,7 @@ function injectMeta(html: string, meta: PageMeta, pathname: string): string {
     result = result.replace('</head>', `  <meta name="robots" content="${esc(meta.robots)}" />\n</head>`)
   }
 
+  if (!includeContent) return result
 
   const content = meta.contentHtml ?? `<h1>${esc(h1Text(meta.title))}</h1>`
   return result.replace('<div id="root"></div>', `<div id="root">${content}</div>`)
@@ -2292,7 +2293,7 @@ export default {
         const baseRes = await env.ASSETS.fetch(indexRequest)
         if (!baseRes.ok) return env.ASSETS.fetch(indexRequest)
         const html = await baseRes.text()
-        let enhanced = injectMeta(html, meta, path)
+        let enhanced = injectMeta(html, meta, path, isBot)
         if (isBot && meta.contentHtml) {
           enhanced = enhanced
             .replace(/<script type="module"[^>]*><\/script>\s*/g, '')
@@ -2346,10 +2347,11 @@ export default {
       }
 
       const html = await baseRes.text()
-      let enhanced = injectMeta(html, meta, path)
-      // For search bots, drop the SPA module bundle once full prerendered HTML is
-      // injected so WRS indexes the exact server-rendered snapshot. Human browsers
-      // keep the scripts so React mounts seamlessly on top of the SSR content.
+      let enhanced = injectMeta(html, meta, path, isBot)
+      // For search bots & AI fetchers, drop the SPA module bundle once full
+      // prerendered HTML is injected so crawlers index the exact server-rendered
+      // snapshot. Human browsers get full <head> SEO metadata + clean React mount
+      // with zero flash of unstyled SSR text.
       if (isBot && meta.contentHtml) {
         enhanced = enhanced
           .replace(/<script type="module"[^>]*><\/script>\s*/g, '')
