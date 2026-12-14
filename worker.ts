@@ -52,6 +52,7 @@ type PageMeta = {
   jsonLd?: unknown
   contentHtml?: string
   robots?: string
+  googlebotRobots?: string
   redirect?: string  // canonical path to 301 to (set when the URL is non-canonical)
 }
 
@@ -1921,6 +1922,7 @@ async function fetchMeta(pathname: string, clientIp?: string): Promise<PageMeta 
       return {
         title: pageTitle,
         description: `${descLead}${descTail}`,
+        googlebotRobots: 'noindex, follow',
         contentHtml: renderQuestionContent(q, crumbs, related ?? []),
         jsonLd: [
           {
@@ -2046,6 +2048,9 @@ function injectMeta(html: string, meta: PageMeta, pathname: string, includeConte
 
   if (meta.robots) {
     result = result.replace('</head>', `  <meta name="robots" content="${esc(meta.robots)}" />\n</head>`)
+  }
+  if (meta.googlebotRobots) {
+    result = result.replace('</head>', `  <meta name="googlebot" content="${esc(meta.googlebotRobots)}" />\n</head>`)
   }
 
   if (!includeContent) return result
@@ -2360,7 +2365,8 @@ export default {
       const headers = withSecurityHeaders(new Headers(baseRes.headers))
       headers.set('content-type', 'text/html; charset=UTF-8')
       headers.delete('content-length')
-      if (meta.robots) headers.set('X-Robots-Tag', meta.robots)
+      if (meta.robots) headers.append('X-Robots-Tag', meta.robots)
+      if (meta.googlebotRobots) headers.append('X-Robots-Tag', `googlebot: ${meta.googlebotRobots}`)
       return new Response(enhanced, { status: 200, headers })
     } catch {
       if (!isBot) {
