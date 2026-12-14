@@ -7450,8 +7450,76 @@ export const GUIDE_INTELLIGENCE: Record<string, GuideIntelligence> = {
     ],
     "cutoffSets": [
       {
+        "year": "2024-Final",
+        "label": "Official Final Selection List Cutoff — Executive, Armed/IRP & SDRF (Advt. 01 of 2024)",
+        "maxMarks": 100,
+        "vacancies": "4,002 Posts (Executive Jammu & Kashmir, Armed/IRP, SDRF)",
+        "appeared": "~1.65+ Lakh Appeared · Final Merit after Written + PET/PST + DV + NCC",
+        "topperScore": "91.25 / 100",
+        "meanScore": "36.80 / 100",
+        "sourceNote": "Closing marks (out of 100, including NCC bonus weightage where applicable) extracted from JKSSB Official Final Selection Lists for Advt. No. 01 of 2024 across Executive Police (Jammu & Kashmir Divisions), Armed/IRP (UT Cadre), and SDRF (UT Cadre). Separate horizontal sub-quotas apply for Women, Ex-Servicemen, SPOs, and Home Guards.",
+        "rows": [
+          {
+            "category": "OM (Open Merit)",
+            "marks": "62.75 – 71.00",
+            "pct": 67,
+            "safeTarget": "72+ Marks",
+            "note": "Armed/IRP: 62.75 · Exec Jammu: 65.25 · Exec Kashmir: 70.25 · SDRF: 71.00"
+          },
+          {
+            "category": "RBA",
+            "marks": "61.00 – 69.50",
+            "pct": 65,
+            "safeTarget": "70+ Marks",
+            "note": "Armed/IRP: 61.00 · Exec Jammu: 62.25 · Exec Kashmir: 68.75 · SDRF: 69.50"
+          },
+          {
+            "category": "ALC / IB",
+            "marks": "52.75 – 61.25",
+            "pct": 57,
+            "safeTarget": "62+ Marks",
+            "note": "Exec Kashmir: 52.75 · Armed/IRP: 54.00 · SDRF: 60.00 · Exec Jammu: 61.25"
+          },
+          {
+            "category": "ST-2",
+            "marks": "49.75 – 62.75",
+            "pct": 56,
+            "safeTarget": "63+ Marks",
+            "note": "Armed/IRP: 49.75 · Exec Kashmir: 51.00 · Exec Jammu: 56.25 · SDRF: 62.75"
+          },
+          {
+            "category": "OBC",
+            "marks": "46.00 – 58.75",
+            "pct": 52,
+            "safeTarget": "59+ Marks",
+            "note": "Armed/IRP: 46.00 · Exec Jammu: 50.00 · Exec Kashmir: 54.50 · SDRF: 58.75"
+          },
+          {
+            "category": "SC",
+            "marks": "47.50 – 53.75",
+            "pct": 51,
+            "safeTarget": "55+ Marks",
+            "note": "Exec Kashmir: 47.50 · Armed/IRP: 49.00 · Exec Jammu: 53.25 · SDRF: 53.75"
+          },
+          {
+            "category": "ST-1",
+            "marks": "43.75 – 49.50",
+            "pct": 47,
+            "safeTarget": "51+ Marks",
+            "note": "Armed/IRP: 43.75 · Exec Kashmir: 46.25 · SDRF: 49.00 · Exec Jammu: 49.50"
+          },
+          {
+            "category": "EWS",
+            "marks": "31.50 – 50.25",
+            "pct": 41,
+            "safeTarget": "51+ Marks",
+            "note": "Exec Kashmir: 31.50 · Armed/IRP: 32.50 · Exec Jammu: 42.25 · SDRF: 50.25"
+          }
+        ]
+      },
+      {
         "year": "2024",
-        "label": "2024 J&K Police Constable (Executive/Armed/IRP/SDRF) Cutoff (1 Dec 2024)",
+        "label": "2024 Written Exam Shortlist Cutoff (PET/PST Stage — 1 Dec 2024)",
         "maxMarks": 100,
         "vacancies": "4,002 Posts (Advt. 01 of 2024)",
         "appeared": "~1.65+ Lakh Appeared",

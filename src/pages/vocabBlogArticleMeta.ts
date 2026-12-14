@@ -1,7 +1,7 @@
 const SITE_ORIGIN = 'https://ministryofpapers.com'
 
 export const VOCAB_BLOG_PUBLISHED = '2026-11-19'
-export const VOCAB_BLOG_MODIFIED = '2026-11-19'
+export const VOCAB_BLOG_MODIFIED = '2026-12-14'
 
 export type WordEntry = {
   word: string

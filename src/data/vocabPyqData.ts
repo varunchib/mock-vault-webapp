@@ -14,6 +14,160 @@ export type VocabPyqItem = {
 
 export const JKSSB_VOCAB_PYQS: VocabPyqItem[] = [
   {
+    "category": "synonym",
+    "word": "Pellucid",
+    "meaning": "Pellucid means transparently clear in style, expression, or meaning (lucid).",
+    "answer": "Lucid",
+    "year": "2026",
+    "paperSlug": "jkpsi-2026",
+    "paperTitle": "JKSSB J&K Police Sub-Inspector (JKPSI) Question Paper 2026 (29 Nov)",
+    "questionHref": "/question/choose-the-closest-synonym-of-pellucid--35076433c5",
+    "repeatCount": 1,
+    "repeatSources": [
+      "2026 · JKSSB J&K Police Sub-Inspector (JKPSI) Question Paper 2026 (29 Nov)"
+    ]
+  },
+  {
+    "category": "antonym",
+    "word": "Profligate",
+    "meaning": "Profligate means recklessly extravagant or wasteful in spending; its direct antonym is frugal (economical).",
+    "answer": "Frugal",
+    "year": "2026",
+    "paperSlug": "jkpsi-2026",
+    "paperTitle": "JKSSB J&K Police Sub-Inspector (JKPSI) Question Paper 2026 (29 Nov)",
+    "questionHref": "/question/the-most-appropriate-antonym-of-profligate-is--f0485ad7eb",
+    "repeatCount": 1,
+    "repeatSources": [
+      "2026 · JKSSB J&K Police Sub-Inspector (JKPSI) Question Paper 2026 (29 Nov)"
+    ]
+  },
+  {
+    "category": "antonym",
+    "word": "Obstinate",
+    "meaning": "Obstinate means stubbornly refusing to change one’s opinion or course of action; its opposite is flexible.",
+    "answer": "Flexible",
+    "year": "2026",
+    "paperSlug": "jkssb-constable-2026",
+    "paperTitle": "JKSSB J&K Police Constable Question Paper 2026 (13 Dec)",
+    "questionHref": "/question/what-is-the-antonym-of-the-word-obstinate--94cfa406c9",
+    "repeatCount": 1,
+    "repeatSources": [
+      "2026 · JKSSB J&K Police Constable Question Paper 2026 (13 Dec)"
+    ]
+  },
+  {
+    "category": "antonym",
+    "word": "Ephemeral",
+    "meaning": "Ephemeral means lasting for a very short time (transitory); its exact antonym is eternal (everlasting).",
+    "answer": "Eternal",
+    "year": "2026",
+    "paperSlug": "jkssb-constable-2026",
+    "paperTitle": "JKSSB J&K Police Constable Question Paper 2026 (13 Dec)",
+    "questionHref": "/question/what-is-the-antonym-of-the-word-ephemeral--54ad62b6cf",
+    "repeatCount": 2,
+    "repeatSources": [
+      "2026 · JKSSB J&K Police Constable Question Paper 2026 (13 Dec)"
+    ]
+  },
+  {
+    "category": "antonym",
+    "word": "Benevolent",
+    "meaning": "Benevolent means well-meaning and kindly; its direct antonym is malevolent (wishing evil to others).",
+    "answer": "Malevolent",
+    "year": "2026",
+    "paperSlug": "jkssb-constable-2026",
+    "paperTitle": "JKSSB J&K Police Constable Question Paper 2026 (13 Dec)",
+    "questionHref": "/question/choose-the-word-that-is-opposite-in-meaning-to-benevolent--5c1236102b",
+    "repeatCount": 1,
+    "repeatSources": [
+      "2026 · JKSSB J&K Police Constable Question Paper 2026 (13 Dec)"
+    ]
+  },
+  {
+    "category": "synonym",
+    "word": "Prudent",
+    "meaning": "Prudent means acting with care and thought for the future (synonym: cautious; antonym: incautious).",
+    "answer": "Cautious (Antonym: Incautious)",
+    "year": "2026",
+    "paperSlug": "jkssb-constable-2026",
+    "paperTitle": "JKSSB J&K Police Constable Question Paper 2026 (13 Dec)",
+    "questionHref": "/question/select-the-pair-of-words-that-represents-a-synonym-and-an-antonym--5a96388106",
+    "repeatCount": 2,
+    "repeatSources": [
+      "2026 · JKSSB J&K Police Constable Question Paper 2026 (13 Dec)"
+    ]
+  },
+  {
+    "category": "idiom",
+    "word": "To keep someone at arm's length",
+    "meaning": "Means to maintain a safe distance and avoid becoming too friendly or intimate with someone.",
+    "answer": "To maintain a distance and avoid becoming friendly or intimate",
+    "year": "2026",
+    "paperSlug": "jkssb-constable-2026",
+    "paperTitle": "JKSSB J&K Police Constable Question Paper 2026 (13 Dec)",
+    "questionHref": "/question/identify-the-meaning-of-the-idiom-to-keep-someone-at-arm-s--e6416361aa",
+    "repeatCount": 1,
+    "repeatSources": [
+      "2026 · JKSSB J&K Police Constable Question Paper 2026 (13 Dec)"
+    ]
+  },
+  {
+    "category": "idiom",
+    "word": "To burn the candle at both ends",
+    "meaning": "Means to overwork oneself by working late into the night and waking up early in the morning.",
+    "answer": "To work late into the night and wake up early in the morning",
+    "year": "2026",
+    "paperSlug": "jkssb-constable-2026",
+    "paperTitle": "JKSSB J&K Police Constable Question Paper 2026 (13 Dec)",
+    "questionHref": "/question/what-is-the-meaning-of-the-idiom-to-burn-the-candle-at--b089f310a0",
+    "repeatCount": 1,
+    "repeatSources": [
+      "2026 · JKSSB J&K Police Constable Question Paper 2026 (13 Dec)"
+    ]
+  },
+  {
+    "category": "idiom",
+    "word": "To spill the beans",
+    "meaning": "Means to disclose or reveal a secret prematurely or unintentionally.",
+    "answer": "To reveal a secret prematurely",
+    "year": "2026",
+    "paperSlug": "jkssb-constable-2026",
+    "paperTitle": "JKSSB J&K Police Constable Question Paper 2026 (13 Dec)",
+    "questionHref": "/question/choose-the-correct-meaning-of-the-phrase-to-spill-the-beans--4526138f54",
+    "repeatCount": 1,
+    "repeatSources": [
+      "2026 · JKSSB J&K Police Constable Question Paper 2026 (13 Dec)"
+    ]
+  },
+  {
+    "category": "idiom",
+    "word": "To bite the bullet",
+    "meaning": "Means to face a difficult or unpleasant situation with courage and get it over with.",
+    "answer": "To face a difficult situation with courage and get it over with",
+    "year": "2026",
+    "paperSlug": "jkssb-constable-2026",
+    "paperTitle": "JKSSB J&K Police Constable Question Paper 2026 (13 Dec)",
+    "questionHref": "/question/what-is-the-meaning-of-the-idiom-to-bite-the-bullet--b749c2b087",
+    "repeatCount": 1,
+    "repeatSources": [
+      "2026 · JKSSB J&K Police Constable Question Paper 2026 (13 Dec)"
+    ]
+  },
+  {
+    "category": "idiom",
+    "word": "At the drop of a hat",
+    "meaning": "Means to do something immediately, instantly, and without any hesitation.",
+    "answer": "Instantly and without hesitation",
+    "year": "2026",
+    "paperSlug": "jkssb-constable-2026",
+    "paperTitle": "JKSSB J&K Police Constable Question Paper 2026 (13 Dec)",
+    "questionHref": "/question/select-the-option-that-best-describes-the-idiom-at-the-drop-of--ee461216bb",
+    "repeatCount": 1,
+    "repeatSources": [
+      "2026 · JKSSB J&K Police Constable Question Paper 2026 (13 Dec)"
+    ]
+  },
+  {
     "category": "antonym",
     "word": "Benign",
     "meaning": "Benign means gentle, kindly, or harmless (non-threatening).",
